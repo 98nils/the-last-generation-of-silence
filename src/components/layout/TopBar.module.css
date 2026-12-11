@@ -1,0 +1,128 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: calc(var(--gutter) * 0.7) var(--gutter) 0;
+  pointer-events: none;
+}
+
+.left {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.42em;
+}
+
+.end {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dim {
+  color: var(--ink-60);
+}
+
+.track {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: calc(var(--gutter) * 0.7 + 40px);
+  height: 1px;
+  background: var(--ink-12);
+}
+
+.progress {
+  height: 100%;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (max-width: 999px) {
+  .left > .mono {
+    white-space: nowrap;
+  }
+  .right .dim {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* wordmark on its own row; chapter label and index share the second row */
+  .left {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .wordmark {
+    flex-basis: 100%;
+  }
+  .right {
+    display: none !important;
+  }
+  .right .dim {
+    display: none;
+  }
+  .end {
+    gap: 18px;
+  }
+  .track {
+    top: calc(var(--gutter) * 0.7 + 50px);
+  }
+}
+
+/* chapter index: 01 02 03 04 — the current one is underlined */
+.nav {
+  display: flex;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.navLink {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-60);
+  font: inherit;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--ink);
+}
+
+.navLink[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .nav {
+    margin-left: auto;
+  }
+  .navLink {
+    padding: 2px 4px;
+  }
+}

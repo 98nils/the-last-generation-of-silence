@@ -1,0 +1,197 @@
+/* ─── SILENCE · global foundation ───────────────────────────────────────────── */
+
+:root {
+  /* --bg and --accent are rewritten every frame from the dB level (src/data/palette.ts) */
+  --bg: #e6eff7;
+  --ink: #42413c;
+  --ink-60: rgba(66, 65, 60, 0.6);
+  --ink-35: rgba(66, 65, 60, 0.35);
+  --ink-12: rgba(66, 65, 60, 0.12);
+  --accent: #345a7a;
+
+  /* Large titles only (hero of each chapter) */
+  --font-title: var(--font-bitcount), var(--font-mona-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-mona-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-text: var(--font-mona-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  --gutter: clamp(20px, 3.6vw, 56px);
+  --hairline: 1px solid var(--ink-12);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+}
+
+/* The ground colour lives on <html> only, so the texture layers on <body> show above it. */
+html {
+  background: var(--bg);
+}
+
+/*
+ * Ground texture, so the tinted page is never a flat colour:
+ *   ::before — soft cloudy variation + paper grain, drawn in the accent tone
+ *   ::after  — a fine regular dot grid
+ * Both sit under the WebGL canvas (z-index -1 paints above the page ground)
+ * and follow --accent, so they change colour with the intensity regime.
+ */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--accent);
+  opacity: 0.075;
+  -webkit-mask-image: url("../assets/textures/clouds.svg"), url("../assets/textures/grain.svg");
+  mask-image: url("../assets/textures/clouds.svg"), url("../assets/textures/grain.svg");
+  -webkit-mask-size: 1200px 1200px, 320px 320px;
+  mask-size: 1200px 1200px, 320px 320px;
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+body::after {
+  background-image: radial-gradient(circle at center, var(--accent) 0.62px, transparent 1.05px);
+  background-size: 5px 5px;
+  opacity: 0.16;
+}
+
+/*
+ * Light frame: four corner ticks around a text block (hero, statements).
+ * The block must be positioned (they are all fixed).
+ */
+.frame-corners::before {
+  --tick: 11px;
+  --c: var(--ink-35);
+  content: "";
+  position: absolute;
+  inset: -22px -26px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--tick) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--tick) no-repeat;
+}
+
+@media (max-width: 700px) {
+  .frame-corners::before {
+    inset: -12px -10px;
+  }
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+/* Mono annotation — measurements, labels, sources */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Units keep their scientific case inside uppercase labels: dB, dB(A), dBA */
+.unit {
+  text-transform: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Chapter switch: the controller sets html[data-chapter] (no React render) ── */
+html:not([data-chapter]) .only-ch2,
+html:not([data-chapter]) .only-ch3,
+html:not([data-chapter]) .only-ch4,
+html:not([data-chapter]) .not-ch1,
+html[data-chapter]:not([data-chapter="1"]) .only-ch1,
+html[data-chapter="1"] .not-ch1,
+html[data-chapter]:not([data-chapter="2"]) .only-ch2,
+html[data-chapter]:not([data-chapter="3"]) .only-ch3,
+html[data-chapter]:not([data-chapter="4"]) .only-ch4 {
+  display: none !important;
+}
+
+html[data-chapter]:not([data-chapter="1"]) [data-node="scale"] {
+  opacity: 0;
+  visibility: hidden;
+}
+[data-node="scale"] {
+  transition:
+    opacity 0.8s var(--ease-out),
+    visibility 0.8s;
+}
+
+/* ── Keyboard focus: a clear ring in ink, never removed ── */
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Final screen: the revisit card replaces the step panel ── */
+html[data-finale] [data-node="panelRoot"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+[data-node="panelRoot"] {
+  transition:
+    opacity 0.6s var(--ease-out),
+    visibility 0.6s;
+}

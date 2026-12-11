@@ -1,0 +1,58 @@
+.chapter {
+  position: relative;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.chapter[data-mode="webgl"] .canvas {
+  opacity: 1;
+}
+
+.chapter[data-mode="fallback"] .canvas {
+  display: none;
+}
+
+.hud {
+  position: fixed;
+  z-index: 7;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) * 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  pointer-events: none;
+}
+
+.track {
+  position: relative;
+  width: 1px;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .canvas {
+    height: 100lvh;
+  }
+}
+
+/* layout-neutral wrapper: its children are fixed-position cards */
+.chapterGroup {
+  display: contents;
+}

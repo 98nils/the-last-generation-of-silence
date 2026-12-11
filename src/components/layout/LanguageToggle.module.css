@@ -1,0 +1,45 @@
+.toggle {
+  display: inline-flex;
+  align-items: baseline;
+  pointer-events: auto;
+}
+
+.item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.sep {
+  padding: 0 2px;
+  color: var(--ink-35);
+}
+
+.button {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ink-60);
+  padding: 6px 4px;
+  margin: -6px 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.button:hover {
+  color: var(--ink);
+}
+
+.button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}

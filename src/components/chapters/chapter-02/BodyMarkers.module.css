@@ -1,0 +1,91 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* The button's origin sits on the anchor; the label hangs to the right. */
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  flex: none;
+}
+.dot::before,
+.dot::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+.dot::before {
+  left: 10px;
+  top: 4px;
+  width: 1.5px;
+  height: 14px;
+}
+.dot::after {
+  left: 4px;
+  top: 10px;
+  width: 14px;
+  height: 1.5px;
+}
+
+.label {
+  position: relative;
+  margin: -11px 0 0 6px;
+  padding: 4px 7px 3px;
+  border-left: 1px solid var(--ink-35);
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.index {
+  color: var(--accent);
+}
+
+.marker:hover .label,
+.marker:focus-visible .label,
+.marker[aria-pressed="true"] .label {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+.marker:focus-visible {
+  outline: none;
+}
+.marker:focus-visible .label {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .label {
+    font-size: 9px;
+    padding: 3px 5px 2px;
+  }
+}

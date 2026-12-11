@@ -1,0 +1,90 @@
+.hero {
+  position: fixed;
+  z-index: 6;
+  left: var(--gutter);
+  top: 17vh;
+  will-change: opacity, transform;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(16px, 2.4vh, 28px);
+  color: var(--ink-60);
+}
+
+.rule {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: var(--ink-35);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(50px, 9.6vw, 184px);
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+}
+
+.lede {
+  margin: clamp(22px, 3.4vh, 40px) 0 0;
+  max-width: 24ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.4;
+}
+
+.cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(24px, 4vh, 48px) 0 0;
+  color: var(--ink-60);
+}
+
+.cueLine {
+  position: relative;
+  width: 1px;
+  height: 36px;
+  background: var(--ink-12);
+  overflow: hidden;
+}
+
+.cueLine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 12px;
+  background: var(--ink);
+  animation: cue 2.4s var(--ease-out) infinite;
+}
+
+@keyframes cue {
+  from {
+    transform: translateY(-12px);
+  }
+  to {
+    transform: translateY(36px);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    top: 15vh;
+    right: var(--gutter);
+  }
+  .title {
+    font-size: clamp(46px, 14vw, 72px);
+  }
+}
